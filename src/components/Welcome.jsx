@@ -40,27 +40,24 @@ const renderText = (text, className, baseWeight = 400) => {
 };
 
 const setupTextHover = (container, type) => {
-  if (!container) return;
+  if (!container) return () => {};
   const letters = container.querySelectorAll("span");
   const { min, max, default: base } = FONT_WEIGHTS[type];
 
-  // Handle mousemove to animate the letters
   container.addEventListener("mousemove", (e) =>
     handleMouseMove(e, container, letters, min, max)
   );
 
-  // Reset letters when the mouse leaves the container
   container.addEventListener("mouseleave", () => {
     letters.forEach((letter) => {
       gsap.to(letter, {
         duration: 0.25,
         ease: "power2.out",
-        fontVariationSettings: `'wght' ${base}`, // Reset the letter weight to default
+        fontVariationSettings: `'wght' ${base}`,
       });
     });
   });
 
-  // Initialize all letters to their default weight
   letters.forEach((letter) => {
     gsap.set(letter, { fontVariationSettings: `'wght' ${base}` });
   });
