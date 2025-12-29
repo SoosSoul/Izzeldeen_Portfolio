@@ -1,4 +1,4 @@
-import { INITIAL_Z_INDEX, WINDOW_CONFIG } from "#constants";
+import { INITIAL_Z_INDEX } from "#constants";
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 
@@ -10,16 +10,50 @@ const useWindowStore = create(
         zIndex: INITIAL_Z_INDEX,
         data: null,
       },
+      safari: {
+        isOpen: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+      },
+      resume: {
+        isOpen: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+      },
+      finder: {
+        isOpen: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+      },
+
+      // ✅ ADD THESE
+      txtfile: {
+        isOpen: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+      },
+      imgfile: {
+        isOpen: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+      },
+      contact: {
+        isOpen: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+      },
     },
+
     nextZIndex: INITIAL_Z_INDEX + 1,
 
     openWindow: (windowKey, data = null) =>
       set((state) => {
         const win = state.windows[windowKey];
         if (!win) return;
+
         win.isOpen = true;
         win.zIndex = state.nextZIndex;
-        win.data = data ?? win.data;
+        win.data = data;
         state.nextZIndex++;
       }),
 
@@ -27,6 +61,7 @@ const useWindowStore = create(
       set((state) => {
         const win = state.windows[windowKey];
         if (!win) return;
+
         win.isOpen = false;
         win.zIndex = INITIAL_Z_INDEX;
         win.data = null;
@@ -35,9 +70,9 @@ const useWindowStore = create(
     focusWindow: (windowKey) =>
       set((state) => {
         const win = state.windows[windowKey];
-        if (win) {
-          win.zIndex = state.nextZIndex++;
-        }
+        if (!win) return;
+
+        win.zIndex = state.nextZIndex++;
       }),
   }))
 );
